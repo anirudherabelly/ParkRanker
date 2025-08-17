@@ -68,7 +68,13 @@ export default function RankingsTable({ parks, isLoading }: RankingsTableProps) 
                 <span className="text-lg font-medium text-primary">{index + 1}</span>
               </div>
               <div className="flex items-center">
-                <span className="text-xl mr-2">{park.emoji}</span>
+                <img 
+                  src={park.imageUrl} 
+                  alt={park.name}
+                  className="w-8 h-8 object-cover rounded mr-2"
+                  loading="lazy"
+                />
+                <span className="text-lg mr-2">{park.emoji}</span>
                 <span className="font-medium text-primary">{park.name}</span>
               </div>
               <div className="text-center">

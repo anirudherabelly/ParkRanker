@@ -9,6 +9,7 @@ export const parks = pgTable("parks", {
   emoji: text("emoji").notNull(),
   state: text("state").notNull(),
   description: text("description").notNull(),
+  imageUrl: text("image_url").notNull(),
   elo: integer("elo").notNull().default(1500),
   change: integer("change").notNull().default(0),
 });

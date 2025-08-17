@@ -19,11 +19,19 @@ export default function ParkCard({ park, onVote, disabled = false, rank, "data-t
       data-testid={testId}
     >
       <div className="text-left w-full">
-        <div className="flex items-center mb-2">
-          <span className="text-2xl mr-2">{park.emoji}</span>
-          <h3 className="font-semibold text-lg text-primary">{park.name}</h3>
+        <div className="mb-3">
+          <img 
+            src={park.imageUrl} 
+            alt={park.name}
+            className="w-full h-32 object-cover rounded-lg mb-2"
+            loading="lazy"
+          />
+          <div className="flex items-center">
+            <span className="text-xl mr-2">{park.emoji}</span>
+            <h3 className="font-semibold text-lg text-primary">{park.name}</h3>
+          </div>
         </div>
-        <p className="text-sm text-secondary mb-3">
+        <p className="text-sm text-secondary mb-3 line-clamp-3">
           {park.description}
         </p>
         <div className="flex items-center space-x-2">
