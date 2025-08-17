@@ -106,7 +106,15 @@ export class MemStorage implements IStorage {
 
   async createPark(insertPark: InsertPark): Promise<Park> {
     const id = randomUUID();
-    const park: Park = { ...insertPark, id };
+    const park: Park = { 
+      id,
+      name: insertPark.name,
+      emoji: insertPark.emoji,
+      state: insertPark.state,
+      description: insertPark.description,
+      elo: insertPark.elo || 1500,
+      change: insertPark.change || 0
+    };
     this.parks.set(id, park);
     return park;
   }
